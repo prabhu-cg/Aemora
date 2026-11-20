@@ -44,7 +44,7 @@ describe('landing page', () => {
     expect(within(ways).getAllByText('In development')).toHaveLength(1)
   })
 
-  it('shows why it is built this way, says how well each choice is backed, and links the references', () => {
+  it('shows why it is built this way, says how well each choice is backed', () => {
     open()
     const why = screen.getByRole('region', { name: 'Why it works this way' })
     const titles = within(why).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
@@ -52,7 +52,6 @@ describe('landing page', () => {
     expect(titles).toContain('Drag and drop onto the component')
     // Each decision carries one of three honest labels, and not everything is claimed as documented.
     for (const label of ['Documented', 'Community examples', 'Not yet confirmed']) expect(within(why).getAllByText(label).length).toBeGreaterThan(0)
-    expect(within(why).getByRole('link', { name: /Read the references/ }).getAttribute('href')).toMatch(/docs\/references\.md$/)
   })
 
   it('states the limits plainly', () => {
@@ -127,10 +126,9 @@ describe('landing page', () => {
     expect((scroll.mock.contexts[0] as HTMLElement).id).toBe('faq')
   })
 
-  it('links to the component JSON schema and the source', () => {
+  it('links to the component JSON schema', () => {
     open()
     const footer = screen.getByRole('navigation', { name: 'Footer' })
     expect(within(footer).getByRole('link', { name: 'Component JSON schema' }).getAttribute('href')).toBe('./schemas/aemora-components-v1.json')
-    expect(within(footer).getByRole('link', { name: 'Source on GitHub' }).getAttribute('href')).toBe('https://github.com/prabhu-cg/Aemora')
   })
 })

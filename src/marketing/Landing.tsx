@@ -55,7 +55,6 @@ const INPUTS: [string, string, 'live' | 'planned'][] = [
   ['Figma plugin', 'A companion plugin that sends components straight in. The format is defined; the plugin is not built yet.', 'planned'],
 ]
 
-const REFERENCES_URL = 'https://github.com/prabhu-cg/Aemora/blob/main/docs/references.md'
 
 type Backing = 'Documented' | 'Community examples' | 'Not yet confirmed'
 const DECISIONS: [string, string, Backing][] = [
@@ -222,9 +221,6 @@ export function Landing() {
             <div className="lg:col-span-5">
               <H2>Every choice points at a public spec.</H2>
               <Lede>Aemora does not invent AEM structure. Each decision below follows Adobe’s Granite UI reference, Apache Sling or the HTL specification, and where only forum examples exist, it says so.</Lede>
-              <p className="mt-6">
-                <a href={REFERENCES_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[15px] font-bold text-accent-text underline-offset-4 hover:underline">Read the references, with what was and was not confirmed<ArrowRight size={16} aria-hidden="true" /></a>
-              </p>
             </div>
             <ul className="lg:col-span-7">
               {DECISIONS.map(([title, text, backing]) => (
@@ -288,7 +284,6 @@ export function Landing() {
             <Link to="/app" className="text-ink-muted hover:text-ink-strong hover:underline">Open the tool</Link>
             <a href="./schemas/aemora-components-v1.json" className="text-ink-muted hover:text-ink-strong hover:underline">Component JSON schema</a>
             <Link to="/app/sample" className="text-ink-muted hover:text-ink-strong hover:underline">Sample project</Link>
-            <a href="https://github.com/prabhu-cg/Aemora" className="text-ink-muted hover:text-ink-strong hover:underline">Source on GitHub</a>
           </nav>
         </Frame>
         <p className="border-t border-hairline py-5 text-center text-[14px] text-ink-muted">Aemora. Generate. Build. Scale.</p>
