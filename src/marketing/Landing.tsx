@@ -48,11 +48,10 @@ const STEPS = [
   ['Preview it, then take the code', 'Try the dialog in a simulated authoring preview and see the component itself in every state. Then copy or download the dialog XML, the HTL, the CSS and the Sling Model.'],
 ]
 
-const INPUTS: [string, string, 'live' | 'planned'][] = [
-  ['DesignMD', 'Import the export of the DesignMD Figma plugin, or a whole export folder. It brings the properties and the full layer structure: layout, colors, text styles, every variant and every state. Components used inside others are filled in from the same file.', 'live'],
-  ['Figma API', 'Reads a file or one component by link: properties, variants and states, and now the layers too, with their layout, colors, gradients and drawn icons. Your token stays in memory for the session.', 'live'],
-  ['Screenshot', 'Mark regions on an image and describe each property yourself. Nothing is guessed from pixels. This route gives a dialog but no markup, because there are no layers to read.', 'live'],
-  ['Figma plugin', 'A companion plugin that sends components straight in. The format is defined; the plugin is not built yet.', 'planned'],
+const INPUTS: [string, string][] = [
+  ['DesignMD', 'Import the export of the DesignMD Figma plugin, or a whole export folder. It brings the properties and the full layer structure: layout, colors, text styles, every variant and every state. Components used inside others are filled in from the same file.'],
+  ['Figma API', 'Reads a file or one component by link: properties, variants and states, and now the layers too, with their layout, colors, gradients and drawn icons. Your token stays in memory for the session.'],
+  ['Screenshot', 'Mark regions on an image and describe each property yourself. Nothing is guessed from pixels. This route gives a dialog but no markup, because there are no layers to read.'],
 ]
 
 
@@ -158,13 +157,12 @@ export function Landing() {
               <Lede>A DesignMD export, a Figma file, a screenshot. All of them become the same component model, so nothing downstream cares where it came from.</Lede>
             </div>
             <ul className="lg:col-span-7">
-              {INPUTS.map(([name, text, status]) => (
+              {INPUTS.map(([name, text]) => (
                 <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-hairline-strong py-5 first:border-t-0 first:pt-0">
                   <div className="min-w-0 flex-1 basis-72">
                     <h3 className="text-[1.25rem] tracking-[-0.025em]">{name}</h3>
                     <p className="mt-1 max-w-[54ch] text-ink-muted">{text}</p>
                   </div>
-                  {status === 'planned' && <span className="rounded-full border border-accent px-2.5 py-0.5 text-[12px] font-semibold text-accent-text">In development</span>}
                 </li>
               ))}
             </ul>

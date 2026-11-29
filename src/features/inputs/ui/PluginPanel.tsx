@@ -24,7 +24,7 @@ export function PluginPanel({ onResult }: { onResult: (r: ImportResult) => void 
   return (
     <div>
       <p className="mb-3 max-w-[70ch] text-[13px] text-ink-muted">
-        A companion Figma plugin is planned but not required. Aemora already accepts its payload (<code>aemora.plugin/v1</code>, see <code>docs/figma-plugin-interface.md</code>) when pasted or uploaded here
+        No companion plugin is needed. Aemora accepts a payload (<code>aemora.plugin/v1</code>, see <code>docs/figma-plugin-interface.md</code>) when pasted or uploaded here
         {hasOpener ? ', and is listening for a message from the window that opened it.' : '. When a plugin opens Aemora, it can also send the payload directly.'}
       </p>
       {status && <p role="status" className="mb-3 rounded-lg bg-info-soft p-3 text-[13px] text-info">{status}</p>}

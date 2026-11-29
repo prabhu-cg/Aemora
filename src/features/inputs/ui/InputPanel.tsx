@@ -12,7 +12,7 @@ import { ReviewPanel } from './ReviewPanel'
 import { ScreenshotPanel } from './ScreenshotPanel'
 import { TextImportPanel } from './TextImportPanel'
 
-/** The companion Figma plugin is not built yet. Flip to true to show the paste/upload tab again. */
+/** There is no Aemora-specific plugin (DesignMD covers it). Flip to true to show the paste/upload tab again. */
 export const SHOW_PLUGIN_TAB = false
 
 /** The JSON and Clipboard tabs are hidden for now. Their code stays. Set `text` to true to show them again. */

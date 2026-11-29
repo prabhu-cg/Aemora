@@ -24,7 +24,7 @@ Deterministic, not generative: the same input always yields the same XML, with n
 
 ## Operating Context
 
-Inputs: Figma REST API (personal access token held in memory for the session only), a future Figma plugin via a documented JSON interface, JSON import against a documented schema, screenshot upload (PNG/JPG/WebP) with manual annotation, and clipboard text/JSON. All feed one canonical internal component model. Outputs: dialog XML, project JSON export/import, local backup and restore. Persistence via IndexedDB.
+Inputs: Figma REST API (personal access token held in memory for the session only), the DesignMD Figma plugin export, JSON import against a documented schema, screenshot upload (PNG/JPG/WebP) with manual annotation, and clipboard text/JSON. All feed one canonical internal component model. Outputs: dialog XML, project JSON export/import, local backup and restore. Persistence via IndexedDB.
 
 ## Capabilities and Constraints
 

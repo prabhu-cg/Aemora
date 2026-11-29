@@ -34,14 +34,11 @@ describe('landing page', () => {
     ])
   })
 
-  it('lists the ways in and is honest that the Figma plugin is not built', () => {
+  it('lists the ways in, with no unbuilt plugin among them', () => {
     open()
     const ways = screen.getByRole('region', { name: 'Ways in' })
-    expect(within(ways).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['DesignMD', 'Figma API', 'Screenshot', 'Figma plugin'])
-    const plugin = within(ways).getByRole('heading', { name: 'Figma plugin' }).closest('li')!
-    expect(plugin.textContent).toMatch(/In development/)
-    expect(plugin.textContent).toMatch(/not built yet/)
-    expect(within(ways).getAllByText('In development')).toHaveLength(1)
+    expect(within(ways).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['DesignMD', 'Figma API', 'Screenshot'])
+    expect(within(ways).queryByText('In development')).toBeNull()
   })
 
   it('shows why it is built this way, says how well each choice is backed', () => {
